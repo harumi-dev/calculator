@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>電卓</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f2f2f2;
+    }
+
+    .calculator {
+      background: #222;
+      padding: 20px;
+      border-radius: 15px;
+      width: 260px;
+    }
+
+    .display {
+      background: #000;
+      color: #0f0;
+      font-size: 28px;
+      padding: 10px;
+      text-align: right;
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      height: 50px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .operator {
+      background: orange;
+    }
+
+    .equal {
+      background: #4CAF50;
+    }
+
+    .clear {
+      background: red;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <div id="expression" class="display"></div>
+<div id="display" class="display">0</div>
+
+<div class="buttons">
+
+  <button class="clear" onclick="clearDisplay()">C</button>
+  <button onclick="toggleSign()">±</button>
+  <button onclick="percent()">%</button>
+  <button class="operator" onclick="setOperator('+')">＋</button>
+
+  <button onclick="appendNumber('7')">7</button>
+  <button onclick="appendNumber('8')">8</button>
+  <button onclick="appendNumber('9')">9</button>
+  <button class="operator" onclick="setOperator('/')">÷</button>
+
+  <button onclick="appendNumber('4')">4</button>
+  <button onclick="appendNumber('5')">5</button>
+  <button onclick="appendNumber('6')">6</button>
+  <button class="operator" onclick="setOperator('*')">×</button>
+
+  <button onclick="appendNumber('1')">1</button>
+  <button onclick="appendNumber('2')">2</button>
+  <button onclick="appendNumber('3')">3</button>
+  <button class="operator" onclick="setOperator('-')">−</button>
+
+  <button style="grid-column: span 2;" onclick="appendNumber('0')">0</button>
+<button onclick="appendNumber('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
+
+</div>
+
+<script>
+  let currentInput = "";
+  let firstNumber = "";
+  let operator = "";
+
+  function appendNumber(num) {
+  if (num === '.' && currentInput.includes('.')) return;
+
+  currentInput += num;
+
+  if (operator === "") {
+    document.getElementById("display").innerText = currentInput;
+  } else {
+    document.getElementById("display").innerText =
+      firstNumber + " " + operator + " " + currentInput;
+  }
+}
+
+function setOperator(op) {
+  if (currentInput === "") return;  // 数字ないときは無視
+
+  firstNumber = currentInput;
+  operator = op;
+  currentInput = "";
+
+  document.getElementById("display").innerText =
+    firstNumber + " " + operator;
+}
+
+  function calculate() {
+  let result;
+  const n1 = Number(firstNumber);
+  const n2 = Number(currentInput);
+
+  if (operator === "+") result = n1 + n2;
+  if (operator === "-") result = n1 - n2;
+  if (operator === "*") result = n1 * n2;
+  if (operator === "/") result = n1 / n2;
+
+  document.getElementById("expression").innerText =
+    firstNumber + " " + operator + " " + currentInput;
+
+  document.getElementById("display").innerText = "= " + result;
+
+  currentInput = result;
+}
+
+function clearDisplay() {
+  currentInput = "";
+  firstNumber = "";
+  operator = "";
+
+  document.getElementById("display").innerText = "0";
+  document.getElementById("expression").innerText = "";
+}
+</script>
+
+</body>
+</html>
